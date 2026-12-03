@@ -345,55 +345,6 @@
             margin-bottom: 6px;
         }
 
-        .slideshow-box {
-            background: #FFFFFF;
-            border: 3px solid var(--ink);
-            border-radius: 28px;
-            box-shadow: 6px 6px 0px var(--ink);
-            padding: 20px;
-            max-width: 720px;
-            margin: 0 auto 36px;
-        }
-
-        .slideshow-stage {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            height: auto;
-            overflow: visible;
-            background: transparent;
-        }
-
-        .slideshow-stage img,
-        .slideshow-stage video {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 60vh;
-            object-fit: contain;
-        }
-
-        .slideshow-stage [hidden] {
-            display: none !important;
-        }
-
-        .slideshow-caption {
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .slideshow-controls {
-            display: flex;
-            gap: 10px;
-        }
-
         .modal-overlay {
             display: none;
             position: fixed;
@@ -478,7 +429,7 @@
 
             <div class="nav-links">
                 <a href="#biblioteca" class="nav-tag">Jogos</a>
-                <a href="#galeria" class="nav-tag">Galeria & Vídeos</a>
+                <a href="#album" class="nav-tag">Fotos das aulas</a>
             </div>
         </nav>
     </header>
@@ -505,8 +456,8 @@
                 <a href="#biblioteca" class="btn-tactile btn-green">
                     Jogar Agora 🎮
                 </a>
-                <a href="#galeria" class="btn-tactile btn-blue">
-                    Ver Galeria 📸
+                <a href="#album" class="btn-tactile btn-blue">
+                    Ver Fotos 📸
                 </a>
             </div>
         </div>
@@ -820,35 +771,18 @@
         </div>
     </section>
 
-    <!-- Seção: Galeria de Fotos e Vídeos -->
-    <section id="galeria" class="section-container">
+    <!-- Álbum externo de fotos -->
+    <section id="album" class="section-container">
         <div class="section-header">
-            <h2>📸 Galeria de Fotos & Vídeos</h2>
-            <p>Momentos marcantes das aulas e da apresentação dos projetos</p>
-        </div>
-
-        <!-- Carrossel automático com fotos e vídeos locais da pasta galeria/ -->
-        <!-- A lista de mídias é gerada pelo workflow atualizar-galeria.yml. -->
-        <div class="slideshow-box" id="slideBox">
-            <div class="slideshow-stage">
-                <img id="slideImg" alt="Carregando galeria"><video id="slideVideo" controls playsinline muted hidden></video>
-            </div>
-            <div class="slideshow-caption">
-                <span id="slideLegenda" style="font-weight: 700; color: var(--ink);">Carregando fotos...</span>
-                <div class="slideshow-controls">
-                    <button type="button" onclick="mudarSlide(-1)" class="btn-tactile btn-yellow" style="padding: 8px 14px; font-size: 0.9rem;">◀</button>
-                    <button type="button" onclick="mudarSlide(1)" class="btn-tactile btn-green" style="padding: 8px 14px; font-size: 0.9rem;">▶</button>
-                </div>
-            </div>
+            <h2>📸 Momentos das nossas aulas</h2>
+            <p>Confira as fotos e vídeos das turmas no álbum da escola.</p>
         </div>
 
         <div style="text-align: center; margin-bottom: 36px;">
-            <!-- Troque o href abaixo pelo link do álbum no Google Fotos -->
-            <a href="https://photos.app.goo.gl/7sXqmvVq5q45DFUi8" target="_blank" class="btn-tactile btn-yellow" style="font-size: 1.15rem; padding: 16px 32px;">
-                🖼️ Acessar Álbum Completo no Google Fotos
+            <a href="https://photos.app.goo.gl/7sXqmvVq5q45DFUi8" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-yellow" style="font-size: 1.15rem; padding: 16px 32px;">
+                🖼️ Acessar álbum no Google Fotos
             </a>
         </div>
-
     </section>
 
     <!-- Janela Modal para rodar o jogo -->
@@ -909,144 +843,6 @@
             }
         }
 
-        let slides = [];
-        let slideAtual = 0;
-        let intervaloSlide = null;
-
-        const slideImg = document.getElementById('slideImg');
-        const slideVideo = document.getElementById('slideVideo');
-        const slideLegenda = document.getElementById('slideLegenda');
-        const slideBox = document.getElementById('slideBox');
-        let imagemPreCarregada = null;
-        let urlPreCarregada = '';
-
-        function prepararProximaImagem() {
-            if (slides.length < 2) return;
-            const proximo = (slideAtual + 1) % slides.length;
-            const arquivo = slides[proximo];
-            if (/\.(mp4|webm|ogg|mov|m4v)$/i.test(arquivo)) return;
-
-            const caminho = 'galeria/' + encodeURIComponent(arquivo);
-            if (caminho === urlPreCarregada) return;
-            imagemPreCarregada = new Image();
-            imagemPreCarregada.decoding = 'async';
-            imagemPreCarregada.fetchPriority = 'low';
-            imagemPreCarregada.src = caminho;
-            urlPreCarregada = caminho;
-        }
-
-        function renderSlide() {
-            if (!slideImg || !slideLegenda) return;
-
-            if (!slides.length) {
-                pararAutoPlay();
-                slideImg.hidden = false;
-                slideImg.removeAttribute('src');
-                slideImg.alt = 'Nenhuma mídia encontrada na galeria';
-                if (slideVideo) {
-                    slideVideo.pause();
-                    slideVideo.removeAttribute('src');
-                    slideVideo.load();
-                    slideVideo.hidden = true;
-                }
-                slideLegenda.textContent = 'Adicione fotos ou vídeos na pasta galeria/ para iniciar o slide';
-                return;
-            }
-
-            const arquivo = slides[slideAtual];
-            const caminho = 'galeria/' + encodeURIComponent(arquivo);
-            const ehVideo = /\.(mp4|webm|ogg|mov|m4v)$/i.test(arquivo);
-            slideLegenda.textContent = (slideAtual + 1) + ' / ' + slides.length;
-
-            if (ehVideo && slideVideo) {
-                pararAutoPlay();
-                slideImg.hidden = true;
-                slideVideo.hidden = false;
-                slideVideo.src = caminho;
-                slideVideo.load();
-                slideVideo.play().catch(() => {});
-                return;
-            }
-
-            if (slideVideo) {
-                slideVideo.pause();
-                slideVideo.removeAttribute('src');
-                slideVideo.load();
-                slideVideo.hidden = true;
-            }
-            slideImg.hidden = false;
-            slideImg.src = caminho;
-            slideImg.alt = 'Foto ' + (slideAtual + 1) + ' de ' + slides.length;
-            prepararProximaImagem();
-            iniciarAutoPlay();
-        }
-
-        function mudarSlide(direcao) {
-            if (!slides.length) return;
-            slideAtual = (slideAtual + direcao + slides.length) % slides.length;
-            renderSlide();
-        }
-
-        function iniciarAutoPlay() {
-            pararAutoPlay();
-            if (slides.length > 1 && (!slideVideo || slideVideo.hidden)) {
-                intervaloSlide = setInterval(() => mudarSlide(1), 3500);
-            }
-        }
-
-        function pararAutoPlay() {
-            if (intervaloSlide) {
-                clearInterval(intervaloSlide);
-                intervaloSlide = null;
-            }
-        }
-
-        if (slideVideo) {
-            slideVideo.addEventListener('ended', () => mudarSlide(1));
-        }
-
-        if (slideBox) {
-            slideBox.addEventListener('mouseenter', () => {
-                pararAutoPlay();
-                if (slideVideo && !slideVideo.hidden) slideVideo.pause();
-            });
-            slideBox.addEventListener('mouseleave', () => {
-                if (slideVideo && !slideVideo.hidden) slideVideo.play().catch(() => {});
-                else iniciarAutoPlay();
-            });
-        }
-
-        function escolherFotoInicial() {
-            const fotos = slides.filter(arquivo => !/\.(mp4|webm|ogg|mov|m4v)$/i.test(arquivo));
-            if (!fotos.length) return 0;
-
-            const chave = 'novaAquarelaFotoInicial';
-            try {
-                const fotoSalva = localStorage.getItem(chave);
-                if (fotoSalva && fotos.includes(fotoSalva)) {
-                    return slides.indexOf(fotoSalva);
-                }
-            } catch (_) {}
-
-            const escolhida = fotos[Math.floor(Math.random() * fotos.length)];
-            try {
-                localStorage.setItem(chave, escolhida);
-            } catch (_) {}
-            return slides.indexOf(escolhida);
-        }
-
-        fetch('galeria.json')
-            .then(res => (res.ok ? res.json() : []))
-            .then(lista => {
-                slides = Array.isArray(lista) ? lista : [];
-                slideAtual = escolherFotoInicial();
-                renderSlide();
-                iniciarAutoPlay();
-            })
-            .catch(() => {
-                slides = [];
-                renderSlide();
-            });
     </script>
 
 </body>
