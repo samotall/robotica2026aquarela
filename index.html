@@ -7,7 +7,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -413,6 +413,276 @@
             align-items: center;
             gap: 12px;
         }
+
+
+        /* Identidade visual Nova Aquarela */
+        :root {
+            --bg-paper: #F6F4EE;
+            --dot-color: transparent;
+            --ink: #172650;
+            --ink-soft: #5D6680;
+            --lilac-main: #A9D83F;
+            --lilac-soft: #EEF5DA;
+            --lilac-border: #55741A;
+            --green-main: #4F9C8A;
+            --green-leaf: #CBEA72;
+            --green-soft: #E6F0E9;
+            --green-border: #326C5F;
+            --sun-yellow: #F2C66D;
+            --coral-pink: #E98568;
+            --sky-blue: #75B8CF;
+        }
+
+        body {
+            background: var(--bg-paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, .font-display, .btn-tactile, .nav-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.035em;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 28px 0;
+        }
+
+        .nav-pill {
+            min-height: 68px;
+            padding: 8px 0 18px;
+            border: 0;
+            border-bottom: 1px solid #DCDACF;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .logo-wrapper { gap: 12px; }
+        .logo-wrapper img { height: 42px; border-radius: 8px; }
+        .nav-tag { padding: 8px 12px; color: var(--ink-soft); }
+        .nav-tag:hover { background: transparent; color: var(--ink); border-color: transparent; }
+
+        .hero {
+            max-width: 1144px;
+            margin: 42px auto 92px;
+            padding: clamp(36px, 6vw, 74px);
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            border-radius: 22px;
+            background: var(--ink);
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            right: -150px;
+            top: -180px;
+            border: 1px solid rgba(203, 234, 114, 0.35);
+            border-radius: 50%;
+            box-shadow: 0 0 0 28px rgba(203, 234, 114, 0.04), 0 0 0 58px rgba(203, 234, 114, 0.035);
+            pointer-events: none;
+        }
+
+        .badge-turno {
+            background: rgba(255,255,255,0.08);
+            color: #D9EE9A;
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 7px 13px;
+            border-radius: 6px;
+            box-shadow: none;
+            transform: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 720px;
+            color: #fff;
+            font-size: clamp(2.8rem, 5.4vw, 5rem);
+            line-height: 1.02;
+            letter-spacing: -0.065em;
+        }
+
+        .highlight-green {
+            display: inline;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            color: #CBEA72;
+            transform: none;
+        }
+
+        .hero p {
+            max-width: 510px;
+            color: #CFD5E6;
+            font-size: 1.08rem;
+        }
+
+        .hero-actions { gap: 12px; }
+        .btn-tactile {
+            min-height: 48px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            box-shadow: none;
+            font-size: 0.98rem;
+            padding: 11px 18px;
+            transition: transform .18s ease, background .18s ease, color .18s ease;
+        }
+        .btn-tactile:hover { transform: translateY(-2px); box-shadow: none; }
+        .btn-green { background: #CBEA72; color: #172650; }
+        .btn-green:hover { background: #D9F29A; }
+        .btn-blue { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+        .btn-blue:hover { background: rgba(255,255,255,.1); }
+        .btn-lilac { background: #E9F1D1; color: #344D13; }
+        .btn-yellow { background: #F2C66D; color: #352711; }
+        .btn-coral { background: #E98568; color: #381D17; }
+
+        .art-board {
+            z-index: 1;
+            min-height: 310px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.17);
+            border-radius: 14px;
+            box-shadow: none;
+        }
+        .tape-strip { display: none; }
+        .art-board img {
+            max-width: 230px;
+            max-height: 210px;
+            object-fit: contain;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fff;
+            animation: none;
+        }
+        .art-board p { color: #E1E5F0; font-size: 1rem !important; }
+
+        .section-container { max-width: 1200px; margin-bottom: 94px; padding: 0 28px; }
+        .section-header { margin-bottom: 28px; text-align: left; }
+        .section-header h2 { margin-bottom: 5px; font-size: clamp(1.9rem, 3vw, 2.7rem); letter-spacing: -.055em; }
+        .section-header p { color: var(--ink-soft); font-size: 1rem; }
+        .games-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+
+        .sticker-card, .sticker-card:hover {
+            border: 1px solid #E1DFD7;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(23,38,80,.035);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        .sticker-card:hover {
+            transform: translateY(-3px);
+            border-color: #C9CCB9;
+            box-shadow: 0 12px 28px rgba(23,38,80,.08);
+        }
+        .game-card {
+            padding: 24px;
+            background: #fff !important;
+            justify-content: flex-start;
+            overflow: hidden;
+        }
+        .game-card::before {
+            content: '';
+            height: 4px;
+            margin: -24px -24px 20px;
+            background: #CBEA72;
+        }
+        .game-card.theme-lilac::before { background: #8D9BD0; }
+        .game-card.theme-blue::before { background: #75B8CF; }
+        .game-card.theme-yellow::before { background: #F2C66D; }
+        .card-top-info { min-height: 0; margin-bottom: 10px; }
+        .card-top-info h3 { font-size: 1.28rem !important; letter-spacing: -.045em; }
+        .game-badge {
+            border: 0;
+            border-radius: 5px;
+            padding: 4px 8px;
+            background: #EAF3D3;
+            color: #4A641D;
+            box-shadow: none;
+            font-size: .7rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .game-badge.pending { background: #F1F0EC; color: #73777F; }
+        .game-preview-box {
+            min-height: 88px;
+            height: auto;
+            margin: 14px 0;
+            padding: 15px;
+            border: 0;
+            border-radius: 8px;
+            background: #F6F5F1;
+            color: #525D76;
+            font-size: .9rem;
+        }
+        .game-mechanic-tag {
+            padding: 4px 9px;
+            border: 1px solid #E3E3DB;
+            border-radius: 5px;
+            background: transparent;
+            color: #666E7C;
+            font-size: .72rem;
+        }
+        .game-card > div:last-child { margin-top: auto !important; padding-top: 18px; }
+        .game-card .btn-tactile { width: 100%; min-height: 44px; }
+        .game-card button:disabled { border: 0; border-radius: 8px; opacity: 1; color: #777B83; background: #EFEEE9; }
+
+        #album {
+            padding-top: 42px;
+            padding-bottom: 42px;
+            border-radius: 18px;
+            background: #E9EFE1;
+        }
+        #album .section-header { text-align: center; }
+        #album > div:last-child { margin: 24px 0 0 !important; }
+        #album .btn-yellow { background: var(--ink); color: #fff; }
+        #album .btn-yellow:hover { background: #263967; }
+
+        footer { padding: 26px 20px; border-top: 1px solid #DCDACF; background: transparent; }
+        .footer-inner { flex-direction: row; justify-content: center; gap: 14px; }
+        .footer-inner img { height: 34px !important; border-radius: 5px; }
+        .footer-inner p { color: var(--ink-soft) !important; font-size: .88rem; }
+
+        .modal-overlay { background: rgba(13, 22, 49, .84); }
+        .modal-window { border: 1px solid #DCDACF; border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+        .modal-header { border-bottom: 1px solid #DCDACF; }
+        .modal-header .btn-tactile { min-height: 40px; }
+
+        @media (max-width: 860px) {
+            header { padding: 14px 20px 0; }
+            .hero { margin: 28px 16px 64px; padding: 36px 28px; gap: 28px; border-radius: 16px; }
+            .art-board { min-height: 230px; }
+            .art-board img { max-width: 190px; max-height: 150px; }
+            .section-container { padding: 0 20px; margin-bottom: 68px; }
+            #album { padding: 32px 20px; }
+        }
+        @media (max-width: 560px) {
+            .nav-pill { align-items: flex-start; flex-direction: column; border-radius: 0; }
+            .nav-links { gap: 4px; }
+            .hero { grid-template-columns: 1fr; margin-top: 22px; padding: 32px 22px; }
+            .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
+            .hero-actions { justify-content: flex-start; }
+            .games-grid { grid-template-columns: 1fr; }
+            .section-header { margin-bottom: 20px; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .modal-overlay { padding: 10px; }
+            .modal-header { padding: 12px; }
+            .modal-header h3 { font-size: 1.05rem !important; }
+        }
     </style>
 </head>
 <body>
@@ -445,11 +715,11 @@
             </div>
 
             <h1>
-                A <span class="highlight-green">Biblioteca de Jogos</span> criada pelos nossos alunos!
+                Ideias curiosas.<br><span class="highlight-green">Jogos de verdade.</span>
             </h1>
 
             <p>
-                Bem-vindos ao espaço oficial das turmas de robótica. Explore os projetos interativos criados pelas crianças e confira os melhores momentos do nosso evento!
+                Nas aulas, a curiosidade vira código. Aqui estão os jogos que os alunos criaram — escolha um e vem jogar.
             </p>
 
             <div class="hero-actions">
@@ -466,7 +736,7 @@
             <div class="tape-strip"></div>
             <img src="LOGOTIPO OFICIAL fundo azul.png" alt="Paleta Nova Aquarela">
             <p class="font-display" style="font-size: 1.25rem; font-weight: 600;">
-                Linhas de código, lógica e muita diversão!
+                UM LABORATÓRIO DE IDEIAS<br><span style="font: 500 .86rem 'DM Sans', sans-serif; color: #CFD5E6;">18 projetos · 7 prontos para jogar</span>
             </p>
         </div>
     </section>
@@ -474,8 +744,8 @@
     <!-- Seção de Jogos (Em ordem alfabética) -->
     <section id="biblioteca" class="section-container">
         <div class="section-header">
-            <h2>🕹️ Fliperama de Robótica</h2>
-            <p>Projetos desenvolvidos do zero por cada aluno</p>
+            <h2>Jogos que nasceram na sala de aula</h2>
+            <p>18 projetos das turmas. 7 já estão prontos para jogar.</p>
         </div>
 
         <div class="games-grid">
@@ -774,8 +1044,8 @@
     <!-- Álbum externo de fotos -->
     <section id="album" class="section-container">
         <div class="section-header">
-            <h2>📸 Momentos das nossas aulas</h2>
-            <p>Confira as fotos e vídeos das turmas no álbum da escola.</p>
+            <h2>E fora da tela?</h2>
+            <p>Veja as aulas, descobertas e projetos em construção no álbum da escola.</p>
         </div>
 
         <div style="text-align: center; margin-bottom: 36px;">
