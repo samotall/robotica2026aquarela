@@ -657,6 +657,55 @@
         .footer-inner img { height: 34px !important; border-radius: 5px; }
         .footer-inner p { color: var(--ink-soft) !important; font-size: .88rem; }
 
+
+        .game-search-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 0 24px;
+        }
+        .game-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: min(100%, 430px);
+            min-height: 50px;
+            padding: 0 14px;
+            border: 1px solid #E1DFD7;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink-soft);
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .game-search:focus-within {
+            border-color: #8EA640;
+            box-shadow: 0 0 0 3px rgba(169,216,63,.2);
+        }
+        .search-icon { font-size: 1.55rem; line-height: 1; }
+        #gameSearch {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font: 500 .95rem 'DM Sans', sans-serif;
+        }
+        #gameSearch::placeholder { color: #828796; }
+        .game-search-status { color: var(--ink-soft); font-size: .86rem; }
+        .game-search-empty {
+            padding: 22px;
+            border: 1px solid #E1DFD7;
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink-soft);
+        }
+        .game-search-empty[hidden], .game-card[hidden] { display: none !important; }
+        @media (max-width: 650px) {
+            .game-search-row { align-items: stretch; flex-direction: column; }
+            .game-search { width: 100%; }
+        }
+
         .modal-overlay { background: rgba(13, 22, 49, .84); }
         .modal-window { border: 1px solid #DCDACF; border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
         .modal-header { border-bottom: 1px solid #DCDACF; }
@@ -736,7 +785,7 @@
             <div class="tape-strip"></div>
             <img src="LOGOTIPO OFICIAL fundo azul.png" alt="Paleta Nova Aquarela">
             <p class="font-display" style="font-size: 1.25rem; font-weight: 600;">
-                UM LABORATÓRIO DE IDEIAS<br><span style="font: 500 .86rem 'DM Sans', sans-serif; color: #CFD5E6;">18 projetos · 7 prontos para jogar</span>
+                UM LABORATÓRIO DE IDEIAS<br><span style="font: 500 .86rem 'DM Sans', sans-serif; color: #CFD5E6;">20 projetos · 13 prontos para jogar</span>
             </p>
         </div>
     </section>
@@ -745,10 +794,20 @@
     <section id="biblioteca" class="section-container">
         <div class="section-header">
             <h2>Jogos que nasceram na sala de aula</h2>
-            <p>18 projetos das turmas. 7 já estão prontos para jogar.</p>
+            <p>20 projetos das turmas. 13 já estão prontos para jogar.</p>
         </div>
 
-        <div class="games-grid">
+
+        <div class="game-search-row">
+            <label class="game-search" for="gameSearch">
+                <span aria-hidden="true" class="search-icon">⌕</span>
+                <input id="gameSearch" type="search" autocomplete="off" placeholder="Buscar por aluno ou jogo">
+            </label>
+            <span id="gameSearchStatus" class="game-search-status" aria-live="polite">20 jogos · 13 prontos para jogar</span>
+        </div>
+        <p id="gameSearchEmpty" class="game-search-empty" hidden>Nenhum jogo encontrado. Tente buscar pelo nome do aluno ou do jogo.</p>
+
+        <div class="games-grid" id="gamesGrid">
             
             <!-- Alice -->
             <article class="sticker-card game-card theme-green">
@@ -758,11 +817,11 @@
                         <span class="game-badge pending">Em breve</span>
                     </div>
                     <p style="font-size: 0.9rem; font-weight: 700; color: var(--green-border); margin-bottom: 10px;">Criado por: <strong>Alice</strong></p>
-                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Capture as borboletas pelo cenário.</span></div>
+                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Movimente o gato com as setas, alcance as borboletas e some pontos.</span></div>
                     <div><span class="game-mechanic-tag">⌨️ Setinhas</span></div>
                 </div>
                 <div style="margin-top: 22px;">
-                    <button disabled class="btn-tactile" style="width: 100%;">Aguardando arquivo ⏳</button>
+                    <button onclick="abrirJogo('Pega a Borboleta — Alice', 'jogos/aice-de-oliveira.html')" class="btn-tactile btn-green" style="width: 100%;">Jogar 🎮</button>
                 </div>
             </article>
 
@@ -806,11 +865,11 @@
                         <span class="game-badge pending">Em breve</span>
                     </div>
                     <p style="font-size: 0.9rem; font-weight: 700; color: #854D0E; margin-bottom: 10px;">Criado por: <strong>Conrado</strong></p>
-                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Clique nos balões para estourá-los.</span></div>
+                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Clique nos balões coloridos para estourá-los e aumentar sua pontuação.</span></div>
                     <div><span class="game-mechanic-tag">🖱️ Mouse</span></div>
                 </div>
                 <div style="margin-top: 22px;">
-                    <button disabled class="btn-tactile" style="width: 100%;">Aguardando arquivo ⏳</button>
+                    <button onclick="abrirJogo('Estoure Balão — Conrado', 'jogos/conrado.html')" class="btn-tactile btn-yellow" style="width: 100%;">Jogar 🎮</button>
                 </div>
             </article>
 
@@ -818,15 +877,15 @@
             <article class="sticker-card game-card theme-green">
                 <div>
                     <div class="card-top-info">
-                        <h3 style="font-size: 1.5rem; line-height: 1.1;">Jogo do Davi</h3>
-                        <span class="game-badge pending">Em breve</span>
+                        <h3 style="font-size: 1.5rem; line-height: 1.1;">Futebol do Davi</h3>
+                        <span class="game-badge">Pronto</span>
                     </div>
                     <p style="font-size: 0.9rem; font-weight: 700; color: var(--green-border); margin-bottom: 10px;">Criado por: <strong>Davi</strong></p>
-                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Projeto de robótica em desenvolvimento.</span></div>
-                    <div><span class="game-mechanic-tag">🚀 Aventura</span></div>
+                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Coloque os jogadores em campo e tente levar a bola até o gol.</span></div>
+                    <div><span class="game-mechanic-tag">⚽ Futebol</span></div>
                 </div>
                 <div style="margin-top: 22px;">
-                    <button disabled class="btn-tactile" style="width: 100%;">Aguardando arquivo ⏳</button>
+                    <button onclick="abrirJogo('Futebol — Davi', 'jogos/davi.html')" class="btn-tactile btn-green" style="width: 100%;">Jogar 🎮</button>
                 </div>
             </article>
 
@@ -886,11 +945,11 @@
                         <span class="game-badge pending">Em breve</span>
                     </div>
                     <p style="font-size: 0.9rem; font-weight: 700; color: var(--green-border); margin-bottom: 10px;">Criado por: <strong>João Caixeta</strong></p>
-                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Fuja ou pegue os personagens!</span></div>
+                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Use as setas para fugir do personagem que persegue você com o mouse.</span></div>
                     <div><span class="game-mechanic-tag">⌨️ Setinhas</span></div>
                 </div>
                 <div style="margin-top: 22px;">
-                    <button disabled class="btn-tactile" style="width: 100%;">Aguardando arquivo ⏳</button>
+                    <button onclick="abrirJogo('Pega-Pega — João Caixeta', 'jogos/caixeta.html')" class="btn-tactile btn-green" style="width: 100%;">Jogar 🎮</button>
                 </div>
             </article>
 
@@ -1006,6 +1065,23 @@
                 </div>
             </article>
 
+
+            <!-- Pedro: segundo projeto -->
+            <article class="sticker-card game-card theme-blue">
+                <div>
+                    <div class="card-top-info">
+                        <h3 style="font-size: 1.5rem; line-height: 1.1;">Defenda o Gol</h3>
+                        <span class="game-badge">Pronto</span>
+                    </div>
+                    <p style="font-size: 0.9rem; font-weight: 700; color: var(--sky-blue); margin-bottom: 10px;">Criado por: <strong>Pedro</strong></p>
+                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Mova o goleiro com as setas e tente defender cada chute.</span></div>
+                    <div><span class="game-mechanic-tag">⚽ Futebol</span></div>
+                </div>
+                <div style="margin-top: 22px;">
+                    <button onclick="abrirJogo('Defenda o Gol — Pedro', 'jogos/pedro2.html')" class="btn-tactile btn-blue" style="width: 100%;">Jogar 🎮</button>
+                </div>
+            </article>
+
             <!-- Saulo -->
             <article class="sticker-card game-card theme-green">
                 <div>
@@ -1019,6 +1095,23 @@
                 </div>
                 <div style="margin-top: 22px;">
                     <button onclick="abrirJogo('Não encoste no Verity — Saulo', 'jogos/saulo-verity/index.html')" class="btn-tactile btn-green" style="width: 100%;">Jogar 🎮</button>
+                </div>
+            </article>
+
+
+            <!-- Saulo: segundo projeto -->
+            <article class="sticker-card game-card theme-lilac">
+                <div>
+                    <div class="card-top-info">
+                        <h3 style="font-size: 1.5rem; line-height: 1.1;">Among Us</h3>
+                        <span class="game-badge">Pronto</span>
+                    </div>
+                    <p style="font-size: 0.9rem; font-weight: 700; color: var(--lilac-border); margin-bottom: 10px;">Criado por: <strong>Saulo</strong></p>
+                    <div class="game-preview-box"><span style="font-size: 0.9rem;">Guie o tripulante vermelho pelo cenário espacial usando o mouse.</span></div>
+                    <div><span class="game-mechanic-tag">🖱️ Mouse</span></div>
+                </div>
+                <div style="margin-top: 22px;">
+                    <button onclick="abrirJogo('Among Us — Saulo', 'jogos/saulo.html')" class="btn-tactile btn-lilac" style="width: 100%;">Jogar 🎮</button>
                 </div>
             </article>
 
@@ -1112,6 +1205,32 @@
                 frame.webkitRequestFullscreen();
             }
         }
+
+
+        const gameSearch = document.getElementById('gameSearch');
+        const gameSearchStatus = document.getElementById('gameSearchStatus');
+        const gameSearchEmpty = document.getElementById('gameSearchEmpty');
+        const gameCards = Array.from(document.querySelectorAll('.game-card'));
+
+        function normalizarBusca(texto) {
+            return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+        }
+
+        function filtrarJogos() {
+            const termo = normalizarBusca(gameSearch.value.trim());
+            let encontrados = 0;
+            for (const card of gameCards) {
+                const corresponde = normalizarBusca(card.textContent).includes(termo);
+                card.hidden = !corresponde;
+                if (corresponde) encontrados++;
+            }
+            gameSearchEmpty.hidden = encontrados !== 0;
+            gameSearchStatus.textContent = termo
+                ? `${encontrados} ${encontrados === 1 ? 'jogo encontrado' : 'jogos encontrados'}`
+                : `${gameCards.length} jogos · ${document.querySelectorAll('.game-card .game-badge:not(.pending)').length} prontos para jogar`;
+        }
+
+        gameSearch.addEventListener('input', filtrarJogos);
 
     </script>
 
